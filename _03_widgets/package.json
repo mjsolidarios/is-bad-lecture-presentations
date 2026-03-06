@@ -1,0 +1,5 @@
+{
+  "dependencies": {
+    "reveal-leap-motion": "^1.1.0"
+  }
+}

@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+
+  <title>Introduction to Mobile Application Development</title>
+
+  <meta name="description" content="Introduction to Mobile Application Development Presentation" />
+  <meta name="author" content="Assistant" />
+
+  <link rel="stylesheet" href="css/reset.css" />
+  <link rel="stylesheet" href="css/reveal.css" />
+  <link rel="stylesheet" href="css/theme/black.css" />
+
+  <!-- Theme used for syntax highlighting of code -->
+  <link rel="stylesheet" href="lib/css/monokai.css" />
+
+  <!-- Printing and PDF exports -->
+  <script>
+    var link = document.createElement("link");
+    link.rel = "stylesheet";
+    link.type = "text/css";
+    link.href = window.location.search.match(/print-pdf/gi)
+      ? "css/print/pdf.css"
+      : "css/print/paper.css";
+    document.getElementsByTagName("head")[0].appendChild(link);
+  </script>
+  <link rel="stylesheet" href="css/main.css" />
+</head>
+
+<body>
+  <div class="reveal">
+    <div class="slides">
+
+      <!-- Slide 1: Title -->
+      <section data-background="assets/bg0.jpg">
+        <h2>Mobile App Development</h2>
+        <h3>Introduction & Overview</h3>
+        <p><small>Topics: Landscape, Architecture, 2026 Workflow, and Flutter</small></p>
+        <div class="social-container">
+          <small>
+            Mark Joseph J. Solidarios
+            <a href="mailto: mjsolidarios@wvsu.edu.ph" target="_blank">
+              <img class="social" src="assets/mail.svg" />
+            </a>
+            <a href="https://github.com/mjsolidarios" target="_blank">
+              <img class="social" src="assets/github.svg" />
+            </a>
+            <a href="https://www.facebook.com/sexynojutsuuser" target="_blank">
+              <img class="social" src="assets/facebook.svg" />
+            </a>
+            <a href="https://www.twitter.com/mjsolidarios" target="_blank">
+              <img class="social" src="assets/twitter.svg" />
+            </a>
+          </small>
+        </div>
+      </section>
+
+      <!-- Slide 2: Mobile Landscape -->
+      <section data-background="assets/bg0.jpg" class="left">
+        <h2>The Mobile Landscape</h2>
+        <div style="display: flex; gap: 20px; align-items: center;">
+          <div style="flex: 1; font-size: 0.8em;">
+            <p><strong>Market Snapshot (2026):</strong> Android (~70%) vs iOS (~29%).</p>
+            <table style="font-size: 0.6em; width: 100%;">
+              <thead>
+                <tr>
+                  <th>Approach</th>
+                  <th>Languages</th>
+                  <th>Cost</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Native</td>
+                  <td>Swift, Kotlin</td>
+                  <td>High</td>
+                </tr>
+                <tr>
+                  <td>Cross-Platform</td>
+                  <td>Dart, JS</td>
+                  <td>Medium</td>
+                </tr>
+                <tr>
+                  <td>PWA</td>
+                  <td>HTML/CSS/JS</td>
+                  <td>Low</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div style="flex: 1; text-align: center;">
+            <img src="assets/mobile.png"
+              style="max-height: 40vh; max-width: 100%; object-fit: contain; border-radius: 10px; box-shadow: 0 0 20px rgba(0,0,0,0.5);">
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 3: App Architecture -->
+      <section data-background="assets/bg0.jpg" class="left">
+        <h2>App Architecture</h2>
+        <div style="display: flex; gap: 20px; align-items: center;">
+          <div style="flex: 1; font-size: 0.9em;">
+            <p><strong>3-Layer Architecture:</strong></p>
+            <ul>
+              <li class="fragment"><strong>Presentation (UI/UX):</strong><br><small>View components &
+                  controllers.</small></li>
+              <li class="fragment"><strong>Business (Logic):</strong><br><small>Rules, validation, calculations.</small>
+              </li>
+              <li class="fragment"><strong>Data (Repository):</strong><br><small>API calls, local DB
+                  (SQLite/Room).</small></li>
+            </ul>
+          </div>
+          <div style="flex: 1; text-align: center;">
+            <img src="assets/arch.png"
+              style="max-height: 50vh; max-width: 100%; object-fit: contain; border-radius: 10px; box-shadow: 0 0 20px rgba(0,0,0,0.5);">
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 4: Understanding Mobile Constraints (NEW) -->
+      <section data-background="assets/bg0.jpg" class="left">
+        <h2>Mobile Constraints</h2>
+        <p>Developing for mobile is an exercise in resource management.</p>
+        <ul>
+          <li class="fragment"><strong>Battery & Power:</strong><br><small>Background tasks & GPS must be
+              optimized.</small></li>
+          <li class="fragment"><strong>Intermittency:</strong><br><small>Must handle "Offline Mode" gracefully.</small>
+          </li>
+          <li class="fragment"><strong>Lifecycle States:</strong><br><small>Foreground, Background, Suspended,
+              Terminated.</small></li>
+        </ul>
+      </section>
+
+      <!-- Slide 5: 2026 Development Workflow -->
+      <section data-background="assets/bg0.jpg" class="left">
+        <h2>The 2026 Workflow</h2>
+        <div style="display: flex; gap: 20px; align-items: center;">
+          <div style="flex: 1.2;">
+            <p>From "Code-First" to <strong>AI-Augmented</strong>.</p>
+            <ol style="font-size: 0.8em;">
+              <li class="fragment"><strong>Ideation:</strong> LLMs for user stories.</li>
+              <li class="fragment"><strong>Prototyping:</strong> Low-code start.</li>
+              <li class="fragment"><strong>Tech Stack:</strong>
+                <ul style="font-size: 0.9em;">
+                  <li>iOS (SwiftUI) / Android (Compose)</li>
+                  <li>Backend: Supabase / Firebase</li>
+                </ul>
+              </li>
+              <li class="fragment"><strong>AI Debugging:</strong> Real-time agents.</li>
+            </ol>
+          </div>
+          <div style="flex: 0.8; text-align: center;">
+            <img src="assets/workflow.png"
+              style="max-height: 50vh; max-width: 100%; object-fit: contain; border-radius: 10px; box-shadow: 0 0 20px rgba(0,0,0,0.5);">
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 5: Intro to Flutter App -->
+      <section>
+        <!-- Sub-slide 5.1: Intro -->
+        <section data-background="assets/bg0.jpg" class="left">
+          <h2>Introduction to Flutter</h2>
+          <div style="display: flex; align-items: center; justify-content: space-around;">
+            <div style="width: 60%;">
+              <p>Google's UI toolkit for building beautiful, natively compiled applications for mobile, web, and desktop
+                from a single codebase.</p>
+              <ul>
+                <li class="fragment"><strong>Fast Development:</strong> Hot Reload.</li>
+                <li class="fragment"><strong>Expressive UI:</strong> Native performance & custom widgets.</li>
+              </ul>
+            </div>
+            <div style="width: 35%; text-align: center;">
+              <img src="assets/flutter.png"
+                style="max-height: 40vh; max-width: 100%; object-fit: contain; background: none; border: none; box-shadow: none;">
+            </div>
+          </div>
+        </section>
+
+        <!-- Sub-slide 5.2: Code Sample -->
+        <section data-background="assets/bg0.jpg" class="left">
+          <h2>Hello World in Flutter</h2>
+          <pre><code class="dart" data-trim contenteditable>
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(const MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      home: Scaffold(
+        appBar: AppBar(
+          title: const Text('Mobile Dev 2026'),
+          backgroundColor: Colors.blueAccent,
+        ),
+        body: const Center(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(Icons.phone_android, size: 50, color: Colors.blue),
+              Text(
+                'Welcome to the Future!',
+                style: TextStyle(fontSize: 24),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+            </code></pre>
+        </section>
+
+        <!-- Sub-slide 5.3: Key Features -->
+        <section data-background="assets/bg0.jpg" class="left">
+          <h2>Why Flutter in 2026?</h2>
+          <ul>
+            <li><strong>Impeller Engine:</strong> Silky smooth rendering.</li>
+            <li><strong>Dart Macros:</strong> Reduced boilerplate code.</li>
+            <li><strong>Multi-platform:</strong> True "write once, run everywhere".</li>
+            <li><strong>Ecosystem:</strong> Mature packages and community.</li>
+          </ul>
+        </section>
+      </section>
+
+      <section data-background="assets/bg0.jpg">
+        <h2>Thank You!</h2>
+        <p>Ready to build the future?</p>
+      </section>
+
+    </div>
+  </div>
+
+  <script src="js/reveal.js"></script>
+
+  <script>
+    Reveal.initialize({
+      dependencies: [
+        { src: "plugin/markdown/marked.js" },
+        { src: "plugin/markdown/markdown.js" },
+        { src: "plugin/notes/notes.js", async: true },
+        { src: "plugin/highlight/highlight.js", async: true }
+      ]
+    });
+  </script>
+</body>
+
+</html>

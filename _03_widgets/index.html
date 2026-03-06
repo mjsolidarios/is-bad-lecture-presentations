@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+
+  <title>Flutter Widgets & Layouts</title>
+
+  <meta name="description" content="Flutter Widgets Presentation" />
+  <meta name="author" content="Mark Joseph J. Solidarios" />
+
+  <link rel="stylesheet" href="css/reset.css" />
+  <link rel="stylesheet" href="css/reveal.css" />
+  <link rel="stylesheet" href="css/theme/black.css" />
+
+  <!-- Theme used for syntax highlighting of code -->
+  <link rel="stylesheet" href="lib/css/monokai.css" />
+
+  <!-- Printing and PDF exports -->
+  <script>
+    var link = document.createElement("link");
+    link.rel = "stylesheet";
+    link.type = "text/css";
+    link.href = window.location.search.match(/print-pdf/gi)
+      ? "css/print/pdf.css"
+      : "css/print/paper.css";
+    document.getElementsByTagName("head")[0].appendChild(link);
+  </script>
+  <link rel="stylesheet" href="css/main.css" />
+</head>
+
+<body>
+  <div class="reveal">
+    <div class="slides">
+
+      <!-- Slide 1: Title -->
+      <section data-background="assets/bg0.jpg">
+        <h2>Mobile App Development</h2>
+        <h3>Flutter Widgets & Layouts</h3>
+        <div class="social-container">
+          <small>
+            Mark Joseph J. Solidarios
+            <a href="mailto: mjsolidarios@wvsu.edu.ph" target="_blank">
+              <img class="social" src="assets/mail.svg" />
+            </a>
+            <a href="https://github.com/mjsolidarios" target="_blank">
+              <img class="social" src="assets/github.svg" />
+            </a>
+            <a href="https://www.facebook.com/sexynojutsuuser" target="_blank">
+              <img class="social" src="assets/facebook.svg" />
+            </a>
+            <a href="https://www.twitter.com/mjsolidarios" target="_blank">
+              <img class="social" src="assets/twitter.svg" />
+            </a>
+          </small>
+        </div>
+      </section>
+
+      <section data-background="assets/bg0.jpg" class="left">
+        <img src="assets/nav.svg" alt="" class="icon-md" />
+        <p>
+          <small>
+            <i class="glyphicon glyphicon-info-sign"></i> Use the navigation
+            buttons or the arrow keys to proceed to the remaining slides.
+          </small>
+        </p>
+        <h2>F</h2>
+        <p>
+          <small>
+            <i class="glyphicon glyphicon-info-sign"></i> You can also press
+            <span class="highlight">&gt;</span>
+            <span class="highlight">&gt;</span>F
+            <span class="highlight">&lt;</span>
+            <span class="highlight">&lt;</span> on your keyboard to show your
+            presentation in fullscreen mode.
+          </small>
+        </p>
+        <img src="assets/explore.svg" class="icon-md" alt="" />
+        <p>
+          <small>
+            <i class="glyphicon glyphicon-info-sign"></i> This presentation is
+            best explored with up-to-date web browsers.
+          </small>
+        </p>
+      </section>
+
+      <!-- Slide 2: Everything is a Widget -->
+      <section class="left" data-background="assets/bg0.jpg">
+        <h2>Everything is a Widget</h2>
+        <ul>
+          <li class="fragment">UI components (Buttons, Text)</li>
+          <li class="fragment">Layout models (Row, Padding)</li>
+          <li class="fragment">Styling elements (Theme, Fonts)</li>
+          <li class="fragment">Even the App itself!</li>
+        </ul>
+      </section>
+
+      <!-- Slide 3: Widget Types -->
+      <section class="left" data-background="assets/bg0.jpg">
+        <h2>Widget Types</h2>
+        <div style="display: flex; gap: 20px;">
+          <div style="flex: 1;" class="fragment">
+            <h3>Stateless</h3>
+            <p>Immutable configuration.</p>
+            <p><small>e.g., Icon, Text</small></p>
+          </div>
+          <div style="flex: 1;" class="fragment">
+            <h3>Stateful</h3>
+            <p>Mutable state that changes over time.</p>
+            <p><small>e.g., Checkbox, TextField</small></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 3a: Example: Stateless Widget -->
+      <section class="left" data-background="assets/bg0.jpg">
+        <h2>Example: Stateless Widget</h2>
+        <p>A widget that never changes.</p>
+        <pre><code class="dart" data-trim contenteditable>
+class Greeting extends StatelessWidget {
+  final String name;
+
+  const Greeting({required this.name});
+
+  @override
+  Widget build(BuildContext context) {
+    return Text('Hello, $name!');
+  }
+}
+        </code></pre>
+      </section>
+
+      <!-- Slide 3b: Example: Stateful Widget -->
+      <section class="left" data-background="assets/bg0.jpg">
+        <h2>Example: Stateful Widget</h2>
+        <p>A widget that updates when state changes.</p>
+        <pre><code class="dart" data-trim contenteditable>
+class Counter extends StatefulWidget {
+  @override
+  _CounterState createState() => _CounterState();
+}
+
+class _CounterState extends State&lt;Counter&gt; {
+  int count = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    return ElevatedButton(
+      onPressed: () => setState(() => count++),
+      child: Text('Count: $count'),
+    );
+  }
+}
+        </code></pre>
+      </section>
+
+      <!-- Slide 4: Layout Mastery (Row & Column) -->
+      <section class="left" data-background="assets/bg0.jpg">
+        <h2>Layout Mastery: Flex</h2>
+        <p>Row (Horizontal) & Column (Vertical)</p>
+        <pre><code class="dart" data-trim contenteditable>
+Column(
+  mainAxisAlignment: MainAxisAlignment.center,
+  children: [
+    Icon(Icons.star),
+    Text('Favorites'),
+  ],
+)
+        </code></pre>
+        <p><small>Controls: MainAxisAlignment & CrossAxisAlignment</small></p>
+      </section>
+
+      <!-- Slide 5: Box Model & Layers -->
+      <section class="left" data-background="assets/bg0.jpg">
+        <h2>Box Model & Layers</h2>
+        <ul>
+          <li class="fragment"><strong>Container:</strong> Painting, positioning, and sizing.</li>
+          <li class="fragment"><strong>Stack:</strong> Overlaying widgets on top of each other.</li>
+        </ul>
+        <pre class="fragment"><code class="dart" data-trim contenteditable>
+Stack(
+  children: [
+    Container(color: Colors.blue),
+    Positioned(
+      top: 10,
+      child: Text('Overlay'),
+    ),
+  ],
+)
+        </code></pre>
+      </section>
+
+      <!-- Slide 6: Stateful Widget Lifecycle -->
+      <section class="left" data-background="assets/bg0.jpg">
+        <h2>StatefulWidget Lifecycle</h2>
+        <ol>
+          <li class="fragment"><code>createState()</code>: Creates the mutable state.</li>
+          <li class="fragment"><code>initState()</code>: Called once when inserted.</li>
+          <li class="fragment"><code>build()</code>: Re-runs whenever <code>setState()</code> is called.</li>
+          <li class="fragment"><code>dispose()</code>: Cleanup.</li>
+        </ol>
+      </section>
+
+      <!-- Slide 7: Code Example -->
+      <section class="left" data-background="assets/bg0.jpg">
+        <h2>Example: Like Button</h2>
+        <pre><code class="dart" data-trim contenteditable style="max-height: 400px; font-size: 0.8em; line-height: 1.2em;">
+class LikeButton extends StatefulWidget {
+  @override
+  _LikeButtonState createState() => _LikeButtonState();
+}
+
+class _LikeButtonState extends State&lt;LikeButton&gt; {
+  bool _isLiked = false;
+  int _count = 41;
+
+  void _toggle() {
+    setState(() {
+      _isLiked = !_isLiked;
+      _count += _isLiked ? 1 : -1;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return IconButton(
+      icon: Icon(_isLiked ? Icons.favorite : Icons.favorite_border),
+      color: _isLiked ? Colors.red : Colors.grey,
+      onPressed: _toggle,
+    );
+  }
+}
+        </code></pre>
+      </section>
+
+      <!-- Slide 8: Lists -->
+      <section class="left" data-background="assets/bg0.jpg">
+        <h2>Scrolling Lists</h2>
+        <p>Use <code>ListView.builder</code> for long or infinite lists.</p>
+        <pre><code class="dart" data-trim contenteditable>
+ListView.builder(
+  itemCount: items.length,
+  itemBuilder: (context, index) {
+    return ListTile(
+      title: Text(items[index]),
+    );
+  },
+)
+        </code></pre>
+      </section>
+
+      <!-- Slide 9: Styling -->
+      <section class="left" data-background="assets/bg0.jpg">
+        <h2>Flutter Styling</h2>
+        <p>Centralized styling with <code>ThemeData</code>.</p>
+        <pre><code class="dart" data-trim contenteditable>
+MaterialApp(
+  theme: ThemeData(
+    primaryColor: Colors.blue,
+    textTheme: TextTheme(
+      headline1: TextStyle(fontSize: 72.0, fontWeight: FontWeight.bold),
+    ),
+  ),
+  home: MyHomePage(),
+)
+        </code></pre>
+      </section>
+
+      <!-- Slide 10: Building a Login Screen -->
+      <section class="left" data-background="assets/bg0.jpg">
+        <h2>Building a Login Screen</h2>
+        <ul>
+          <li class="fragment"><strong>TextField:</strong> For user input (Email, Password).</li>
+          <li class="fragment"><strong>ElevatedButton:</strong> For the login action.</li>
+          <li class="fragment"><strong>Column:</strong> To arrange widgets vertically.</li>
+        </ul>
+      </section>
+
+      <!-- Slide 11: Login UI: Layout -->
+      <section class="left" data-background="assets/bg0.jpg">
+        <h2>Login UI: Layout</h2>
+        <p>Use a Column with Padding.</p>
+        <pre><code class="dart" data-trim contenteditable>
+Column(
+  mainAxisAlignment: MainAxisAlignment.center,
+  children: [
+    // Email Field
+    // Password Field
+    // Login Button
+  ],
+)
+        </code></pre>
+      </section>
+
+      <!-- Slide 12: Login UI: Input Fields -->
+      <section class="left" data-background="assets/bg0.jpg">
+        <h2>Login UI: Input Fields</h2>
+        <pre><code class="dart" data-trim contenteditable>
+TextField(
+  decoration: InputDecoration(
+    labelText: 'Email',
+    border: OutlineInputBorder(),
+  ),
+)
+        </code></pre>
+      </section>
+
+      <!-- Slide 13: Login UI: Button -->
+      <section class="left" data-background="assets/bg0.jpg">
+        <h2>Login UI: Button</h2>
+        <pre><code class="dart" data-trim contenteditable>
+ElevatedButton(
+  onPressed: () {
+    // Login Logic here
+  },
+  child: Text('Login'),
+)
+        </code></pre>
+      </section>
+
+      <!-- Slide 14: Adding Firebase -->
+      <section class="left" data-background="assets/bg0.jpg">
+        <h2>Adding Firebase</h2>
+        <ol>
+          <li class="fragment">Create a project in the Firebase Console.</li>
+          <li class="fragment">Add dependencies in <code>pubspec.yaml</code>:
+            <ul>
+              <li><code>firebase_core</code></li>
+              <li><code>firebase_auth</code></li>
+            </ul>
+          </li>
+          <li class="fragment">Configure Android/iOS platforms.</li>
+        </ol>
+      </section>
+
+      <!-- Slide 15: Firebase: Initialization -->
+      <section class="left" data-background="assets/bg0.jpg">
+        <h2>Firebase: Initialization</h2>
+        <p>Initialize before `runApp`.</p>
+        <pre><code class="dart" data-trim contenteditable>
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp();
+  runApp(MyApp());
+}
+        </code></pre>
+      </section>
+
+      <!-- Slide 16: Firebase: Authentication -->
+      <section class="left" data-background="assets/bg0.jpg">
+        <h2>Firebase: Authentication</h2>
+        <pre><code class="dart" data-trim contenteditable>
+final _auth = FirebaseAuth.instance;
+
+Future&lt;void&gt; _login() async {
+  try {
+    await _auth.signInWithEmailAndPassword(
+      email: _emailController.text,
+      password: _passwordController.text,
+    );
+  } catch (e) {
+    print(e); // Handle error
+  }
+}
+        </code></pre>
+      </section>
+
+      <!-- Slide 17: Redirection -->
+      <section class="left" data-background="assets/bg0.jpg">
+        <h2>Redirection</h2>
+        <p>Go to Home Screen after login.</p>
+        <pre><code class="dart" data-trim contenteditable>
+// Use pushReplacement to prevent going back
+Navigator.pushReplacement(
+  context,
+  MaterialPageRoute(
+    builder: (context) => HomeScreen(),
+  ),
+);
+        </code></pre>
+      </section>
+
+      <!-- Slide 18: Putting it Together -->
+      <section class="left" data-background="assets/bg0.jpg">
+        <h2>Putting it Together</h2>
+        <pre><code class="dart" data-trim contenteditable>
+ElevatedButton(
+  onPressed: () async {
+    await _login();
+    if (_auth.currentUser != null) {
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(builder: (_) => Home()),
+      );
+    }
+  },
+  child: Text('Login'),
+)
+        </code></pre>
+      </section>
+
+      </section>
+
+      <!-- Slide 19: Full App: Setup & Logic -->
+      <section class="left" data-background="assets/bg0.jpg">
+        <h2>Full Code: Setup & Logic</h2>
+        <pre><code class="dart" data-trim contenteditable>
+class LoginPage extends StatefulWidget {
+  @override
+  _LoginPageState createState() => _LoginPageState();
+}
+
+class _LoginPageState extends State&lt;LoginPage&gt; {
+  final _email = TextEditingController();
+  final _pass = TextEditingController();
+  final _auth = FirebaseAuth.instance;
+
+  Future&lt;void&gt; _login() async {
+    /* ... auth logic ... */
+  }
+  // ...
+}
+        </code></pre>
+      </section>
+
+      <!-- Slide 20: Full App: UI Structure -->
+      <section class="left" data-background="assets/bg0.jpg">
+        <h2>Full Code: UI Structure</h2>
+        <pre><code class="dart" data-trim contenteditable>
+@override
+Widget build(BuildContext context) {
+  return Scaffold(
+    appBar: AppBar(title: Text("Login")),
+    body: Padding(
+      padding: EdgeInsets.all(16.0),
+      child: Column(
+        children: [
+          TextField(controller: _email, decoration: ...),
+          TextField(controller: _pass, obscureText: true, ...),
+          ElevatedButton(onPressed: _login, child: Text("Sign In")),
+        ],
+      ),
+    ),
+  );
+}
+        </code></pre>
+      </section>
+
+      <!-- Slide 21: Summary -->
+      <section class="left" data-background="assets/bg0.jpg">
+        <h2>Summary</h2>
+        <ul>
+          <li class="fragment">Compose complex UIs from simple Widgets.</li>
+          <li class="fragment">StatefulWidgets for interactive components.</li>
+          <li class="fragment">ListView for scrolling content.</li>
+          <li class="fragment"><strong>Login UI:</strong> TextField, Column, Button.</li>
+          <li class="fragment"><strong>Firebase:</strong> Auth & Initialization.</li>
+          <li class="fragment"><strong>Navigation:</strong> Push & Pop.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Thank You!</h2>
+        <p>
+          <small>Questions?</small>
+        </p>
+      </section>
+    </div>
+  </div>
+
+  <script src="js/reveal.js"></script>
+
+  <script>
+    // More info about config & dependencies:
+    // - https://github.com/hakimel/reveal.js#configuration
+    // - https://github.com/hakimel/reveal.js#dependencies
+    Reveal.initialize({
+      dependencies: [
+        {
+          src: "plugin/markdown/marked.js",
+        },
+        {
+          src: "plugin/markdown/markdown.js",
+        },
+        {
+          src: "plugin/notes/notes.js",
+          async: true,
+        },
+        {
+          src: "plugin/highlight/highlight.js",
+          async: true,
+        },
+        // { src: 'node_modules/reveal-leap-motion/reveal-leap-motion.min.js', async: true }
+      ],
+    });
+  </script>
+</body>
+
+</html>

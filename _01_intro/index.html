@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+
+  <title>Mobile App Development for Business Integration</title>
+
+  <meta name="description" content="Presentation made with reveal.js" />
+  <meta name="author" content="Mark Joseph J. Solidarios" />
+
+  <link rel="stylesheet" href="css/reset.css" />
+  <link rel="stylesheet" href="css/reveal.css" />
+  <link rel="stylesheet" href="css/theme/black.css" />
+
+  <!-- Theme used for syntax highlighting of code -->
+  <link rel="stylesheet" href="lib/css/monokai.css" />
+
+  <!-- Printing and PDF exports -->
+  <script>
+    var link = document.createElement("link");
+    link.rel = "stylesheet";
+    link.type = "text/css";
+    link.href = window.location.search.match(/print-pdf/gi)
+      ? "css/print/pdf.css"
+      : "css/print/paper.css";
+    document.getElementsByTagName("head")[0].appendChild(link);
+  </script>
+  <link rel="stylesheet" href="css/main.css" />
+</head>
+
+<body>
+  <div class="reveal">
+    <div class="slides">
+      <section data-background="assets/bg0.jpg">
+        <h2>Mobile App Development</h2>
+        <h3>for Business Integration</h3>
+        <p><small>Tools: Flutter, Figma, Supabase, Firebase, and React Expo (Optional)</small></p>
+        <div class="social-container">
+          <small>
+            Mark Joseph J. Solidarios
+            <a href="mailto: mjsolidarios@wvsu.edu.ph" target="_blank">
+              <img class="social" src="assets/mail.svg" />
+            </a>
+            <a href="https://github.com/mjsolidarios" target="_blank">
+              <img class="social" src="assets/github.svg" />
+            </a>
+            <a href="https://www.facebook.com/sexynojutsuuser" target="_blank">
+              <img class="social" src="assets/facebook.svg" />
+            </a>
+            <a href="https://www.twitter.com/mjsolidarios" target="_blank">
+              <img class="social" src="assets/twitter.svg" />
+            </a>
+          </small>
+        </div>
+      </section>
+      <section data-background="assets/bg0.jpg" class="left">
+        <img src="assets/nav.svg" alt="" class="icon-md" />
+        <p>
+          <small>
+            <i class="glyphicon glyphicon-info-sign"></i> Use the navigation
+            buttons or the arrow keys to proceed to the remaining slides.
+          </small>
+        </p>
+        <h2>F</h2>
+        <p>
+          <small>
+            <i class="glyphicon glyphicon-info-sign"></i> You can also press
+            <span class="highlight">&gt;</span>
+            <span class="highlight">&gt;</span>F
+            <span class="highlight">&lt;</span>
+            <span class="highlight">&lt;</span> on your keyboard to show your
+            presentation in fullscreen mode.
+          </small>
+        </p>
+        <img src="assets/explore.svg" class="icon-md" alt="" />
+        <p>
+          <small>
+            <i class="glyphicon glyphicon-info-sign"></i> This presentation is
+            best explored with up-to-date web browsers.
+          </small>
+        </p>
+      </section>
+
+      <section class="left" data-background="assets/bg0.jpg">
+        <h2>Module 1: Design Strategy</h2>
+        <ul>
+          <li class="fragment"><strong>Figma Essentials:</strong> Responsive components, Auto-layout, and Design Tokens.</li>
+          <li class="fragment"><strong>Design-to-Code:</strong>
+            <ul>
+              <li><strong>Flutter Path:</strong> Mapping Figma styles to ThemeData.</li>
+              <li><strong>Expo Path:</strong> Mapping Figma styles to NativeWind.</li>
+            </ul>
+          </li>
+        </ul>
+      </section>
+
+      <section class="left" data-background="assets/bg0.jpg">
+        <h2>Module 2: The UI Build</h2>
+        <ul>
+          <li class="fragment"><strong>Flutter (Core):</strong> Deep dive into the Widget tree, Material 3, and Cupertino.</li>
+          <li class="fragment"><strong>React Expo (Optional):</strong>
+            <ul>
+              <li>Managed Workflow with Expo Go.</li>
+              <li>Building layouts using View, Text, and Image.</li>
+              <li>Using <strong>Expo Router</strong> for file-based navigation.</li>
+            </ul>
+          </li>
+        </ul>
+      </section>
+
+      <section class="left" data-background="assets/bg0.jpg">
+        <h2>Module 3: Enterprise Backend</h2>
+        <ul>
+          <li class="fragment"><strong>Relational Data (Supabase):</strong> PostgreSQL tables and Row-Level Security (RLS).</li>
+          <li class="fragment"><strong>Unstructured Data (Firebase):</strong> Firestore for real-time collaboration.</li>
+          <li class="fragment"><strong>Implementation:</strong> Using <code>supabase_flutter</code> vs. <code>supabase-js</code>.</li>
+        </ul>
+      </section>
+
+      <section class="left" data-background="assets/bg0.jpg">
+        <h2>Module 4: Logic & State</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th>Flutter</th>
+              <th>React Expo</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Logic</td>
+              <td>Dart Streams / BLoC</td>
+              <td>React Hooks / Context</td>
+            </tr>
+            <tr>
+              <td>Storage</td>
+              <td>Hive / Secure Storage</td>
+              <td>Expo SecureStore</td>
+            </tr>
+            <tr>
+              <td>API</td>
+              <td>Dio / Retrofit</td>
+              <td>Axios / TanStack Query</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="left" data-background="assets/bg0.jpg">
+        <h2>Project Milestones</h2>
+        <table style="font-size: 0.7em;">
+          <thead>
+            <tr>
+              <th>Week</th>
+              <th>Focus Area</th>
+              <th>Milestone</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1-2</td>
+              <td>Figma Design</td>
+              <td>Business Inventory & Client CRM in Figma</td>
+            </tr>
+            <tr>
+              <td>3-4</td>
+              <td>UI Implementation</td>
+              <td>Build UI in Flutter (or Expo)</td>
+            </tr>
+            <tr>
+              <td>5-7</td>
+              <td>Supabase Setup</td>
+              <td>Model DB, Connect Auth & RLS</td>
+            </tr>
+            <tr>
+              <td>8-9</td>
+              <td>Real-time</td>
+              <td>Firebase notifications & Supabase real-time</td>
+            </tr>
+            <tr>
+              <td>10-12</td>
+              <td>Testing</td>
+              <td>UAT and App Store assets</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="left" data-background="assets/bg0.jpg">
+        <h2>Why Include React Expo?</h2>
+        <ol>
+          <li class="fragment"><strong>Talent Flexibility:</strong> Leverages existing web teams (React/TS).</li>
+          <li class="fragment"><strong>OTA Updates:</strong> Fix bugs without App Store approval (EAS Update).</li>
+          <li class="fragment"><strong>Unified Backend:</strong> Demonstrates Supabase power for multiple frameworks.</li>
+        </ol>
+      </section>
+
+      <section class="left" data-background="assets/bg0.jpg">
+        <h2>Learning Outcomes</h2>
+        <ul>
+          <li class="fragment">Mastery of Figma for high-fidelity handoffs.</li>
+          <li class="fragment">Understand architectural differences (Flutter vs React Native).</li>
+          <li class="fragment">Full-Stack Capability: Deploy backends for Web, Android, iOS.</li>
+        </ul>
+      </section>
+
+      <section class="left" data-background="assets/bg0.jpg">
+        <h2>Grading System</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Component</th>
+              <th>Weight</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Major Exams (Midterm & Final)</td>
+              <td>40%</td>
+            </tr>
+            <tr>
+              <td>Project Milestones</td>
+              <td>40%</td>
+            </tr>
+            <tr>
+              <td>Class Participation & Quizzes</td>
+              <td>20%</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="left" data-background="assets/bg0.jpg">
+        <h2>AI Policy</h2>
+        <ul>
+          <li class="fragment"><strong>Allowed:</strong> Using AI to explain concepts and debug.</li>
+          <li class="fragment"><strong>Required:</strong> You must explain every line of code you submit.</li>
+          <li class="fragment"><strong>Prohibited:</strong> Blind copy-pasting without understanding.</li>
+          <li class="fragment"><em>"AI is a co-pilot, not the pilot."</em></li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Thank You!</h2>
+        <p>
+          <small>This presentation is made of
+            <i class="fa glyphicon glyphicon-heart"></i> and
+            <strong>HTML 5</strong></small>
+        </p>
+      </section>
+    </div>
+  </div>
+
+  <script src="js/reveal.js"></script>
+
+  <script>
+    // More info about config & dependencies:
+    // - https://github.com/hakimel/reveal.js#configuration
+    // - https://github.com/hakimel/reveal.js#dependencies
+    Reveal.initialize({
+      dependencies: [
+        {
+          src: "plugin/markdown/marked.js",
+        },
+        {
+          src: "plugin/markdown/markdown.js",
+        },
+        {
+          src: "plugin/notes/notes.js",
+          async: true,
+        },
+        {
+          src: "plugin/highlight/highlight.js",
+          async: true,
+        },
+        // { src: 'node_modules/reveal-leap-motion/reveal-leap-motion.min.js', async: true }
+      ],
+    });
+  </script>
+</body>
+
+</html>

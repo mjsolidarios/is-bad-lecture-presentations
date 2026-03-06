@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+
+    <title>React Native & Expo: Mobile App Development</title>
+
+    <meta name="description" content="Introduction to React Native and Expo for Mobile App Development" />
+    <meta name="author" content="Mark Joseph J. Solidarios" />
+
+    <link rel="stylesheet" href="css/reset.css" />
+    <link rel="stylesheet" href="css/reveal.css" />
+    <link rel="stylesheet" href="css/theme/black.css" />
+
+    <!-- Theme used for syntax highlighting of code -->
+    <link rel="stylesheet" href="lib/css/monokai.css" />
+
+    <!-- Printing and PDF exports -->
+    <script>
+        var link = document.createElement("link");
+        link.rel = "stylesheet";
+        link.type = "text/css";
+        link.href = window.location.search.match(/print-pdf/gi)
+            ? "css/print/pdf.css"
+            : "css/print/paper.css";
+        document.getElementsByTagName("head")[0].appendChild(link);
+    </script>
+    <link rel="stylesheet" href="css/main.css" />
+</head>
+
+<body>
+    <div class="reveal">
+        <div class="slides">
+
+            <!-- Slide 1: Title -->
+            <section data-background="assets/bg0.jpg">
+                <h2>Mobile App Development</h2>
+                <h3>React Native & Expo</h3>
+                <div class="social-container">
+                    <small>
+                        Mark Joseph J. Solidarios
+                        <a href="mailto: mjsolidarios@wvsu.edu.ph" target="_blank">
+                            <img class="social" src="assets/mail.svg" />
+                        </a>
+                        <a href="https://github.com/mjsolidarios" target="_blank">
+                            <img class="social" src="assets/github.svg" />
+                        </a>
+                        <a href="https://www.facebook.com/sexynojutsuuser" target="_blank">
+                            <img class="social" src="assets/facebook.svg" />
+                        </a>
+                        <a href="https://www.twitter.com/mjsolidarios" target="_blank">
+                            <img class="social" src="assets/twitter.svg" />
+                        </a>
+                    </small>
+                </div>
+            </section>
+
+            <!-- Section 2: Overview & Concepts -->
+            <section>
+                <section class="left" data-background="assets/bg0.jpg">
+                    <h2>What is React Native & Expo?</h2>
+                    <ul>
+                        <li class="fragment"><strong>React Native:</strong> Use React to build native apps for Android &
+                            iOS.</li>
+                        <li class="fragment"><strong>Expo:</strong> A powerful set of tools that makes React Native
+                            development 10x easier.</li>
+                        <li class="fragment"><strong>One Codebase:</strong> Write in JavaScript/TypeScript, run
+                            everywhere.</li>
+                    </ul>
+                </section>
+                <section class="left" data-background="assets/bg0.jpg">
+                    <h2>Popular Apps using React Native</h2>
+                    <div style="display: flex; gap: 20px; flex-wrap: wrap; justify-content: center;">
+                        <div class="fragment" style="text-align: center;">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/0/05/Facebook_Logo_%282019%29.png"
+                                style="width: 80px; height: 80px; margin: 10px;" />
+                            <p><small>Facebook</small></p>
+                        </div>
+                        <div class="fragment" style="text-align: center;">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png"
+                                style="width: 80px; height: 80px; margin: 10px;" />
+                            <p><small>Instagram</small></p>
+                        </div>
+                        <div class="fragment" style="text-align: center;">
+                            <img src="https://cdn-icons-png.flaticon.com/512/5968/5968756.png"
+                                style="width: 80px; height: 80px; margin: 10px;" />
+                            <p><small>Discord</small></p>
+                        </div>
+                        <div class="fragment" style="text-align: center;">
+                            <img src="https://cdn-icons-png.flaticon.com/512/5968/5968919.png"
+                                style="width: 80px; height: 80px; margin: 10px;" />
+                            <p><small>Shopify</small></p>
+                        </div>
+                        <div class="fragment" style="text-align: center;">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/b/bd/Tesla_Motors.svg"
+                                style="width: 80px; height: 80px; margin: 10px;" />
+                            <p><small>Tesla</small></p>
+                        </div>
+                    </div>
+                </section>
+                <section class="left" data-background="assets/bg0.jpg">
+                    <h2>Advantages of Expo</h2>
+                    <ul>
+                        <li class="fragment"><strong>Rapid Prototyping:</strong> Faster Time-to-Market for businesses.
+                        </li>
+                        <li class="fragment"><strong>Expo Go:</strong> Run apps on your phone without installing Android
+                            Studio/Xcode.</li>
+                        <li class="fragment"><strong>OTA Updates:</strong> Push bug fixes instantly (no app store wait).
+                        </li>
+                    </ul>
+                </section>
+                <section class="left" data-background="assets/bg0.jpg">
+                    <h2>Managed vs. Bare Workflow</h2>
+                    <ul>
+                        <li class="fragment"><strong>Managed Workflow:</strong> Expo handles the native complexities
+                            (iOS/Android folders) for you. Recommended for 99% of apps.</li>
+                        <li class="fragment"><strong>Bare Workflow:</strong> You have full control over native folders.
+                            Used for high-level customization.</li>
+                    </ul>
+                </section>
+            </section>
+
+            <!-- Section 3: Getting Started -->
+            <section>
+                <section class="left" data-background="assets/bg0.jpg">
+                    <h2>Getting Started</h2>
+                    <h3>Preparation</h3>
+                    <ol>
+                        <li class="fragment"><strong>Node.js:</strong> The engine for our development environment.</li>
+                        <li class="fragment"><strong>VS Code:</strong> Extensions like "ES7+ React/Redux/React-Native
+                            snippets" help!</li>
+                        <li class="fragment"><strong>Expo Go App:</strong> The magic portal to see your app on your real
+                            phone.</li>
+                    </ol>
+                </section>
+                <section class="left" data-background="assets/bg0.jpg">
+                    <h2>Setting up Environment</h2>
+                    <ul>
+                        <li class="fragment"><strong>Install Node.js:</strong> Download the LTS version from <a href="https://nodejs.org/" target="_blank">nodejs.org</a>.</li>
+                        <li class="fragment"><strong>Verify Installation:</strong>
+                            <pre><code class="bash">node -v
+npm -v</code></pre>
+                        </li>
+                        <li class="fragment"><strong>Install Expo CLI:</strong> Recommended to use via <code>npx</code>, but can be installed globally:
+                            <pre><code class="bash">npm install -g expo-cli</code></pre>
+                        </li>
+                        <li class="fragment"><strong>Mobile Setup:</strong> Download <strong>Expo Go</strong> from the App Store or Play Store.</li>
+                    </ul>
+                </section>
+                <section class="left" data-background="assets/bg0.jpg">
+                    <h2>Creating Your First App</h2>
+                    <pre><code class="bash">npx create-expo-app@latest MyFirstApp</code></pre>
+                    <p class="fragment">Navigate and start development:</p>
+                    <pre class="fragment"><code class="bash">cd MyFirstApp
+npx expo start</code></pre>
+                    <p class="fragment"><small>Scan the QR code in your terminal with Expo Go!</small></p>
+                </section>
+                <section class="left" data-background="assets/bg0.jpg">
+                    <h2>The Mental Bridge</h2>
+                    <p>Coming from Web? Remember this mapping:</p>
+                    <table style="width: 100%; font-size: 0.8em;">
+                        <thead>
+                            <tr>
+                                <th>HTML Element</th>
+                                <th>RN Component</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="fragment">
+                                <td><code>&lt;div&gt;</code></td>
+                                <td><code>&lt;View&gt;</code></td>
+                            </tr>
+                            <tr class="fragment">
+                                <td><code>&lt;span&gt;</code>, <code>&lt;p&gt;</code></td>
+                                <td><code>&lt;Text&gt;</code></td>
+                            </tr>
+                            <tr class="fragment">
+                                <td><code>&lt;img&gt;</code></td>
+                                <td><code>&lt;Image&gt;</code></td>
+                            </tr>
+                            <tr class="fragment">
+                                <td><code>&lt;ul&gt;</code>/<code>&lt;li&gt;</code></td>
+                                <td><code>&lt;FlatList&gt;</code></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+            </section>
+
+            <!-- Section 4: Development Basics -->
+            <section>
+                <section class="left" data-background="assets/bg0.jpg">
+                    <h2>Building a Screen</h2>
+                    <pre><code class="javascript">import { View, Text, Image } from 'react-native';
+
+export default function App() {
+  return (
+    &lt;View style={{ flex: 1, justifyContent: 'center' }}&gt;
+      &lt;Text&gt;Hello, Students!&lt;/Text&gt;
+      &lt;Image 
+        source={{ uri: 'https://reactnative.dev/img/tiny_logo.png' }} 
+        style={{ width: 50, height: 50 }} 
+      /&gt;
+    &lt;/View&gt;
+  );
+}</code></pre>
+                </section>
+                <section class="left" data-background="assets/bg0.jpg">
+                    <h2>Styling Differences</h2>
+                    <ul>
+                        <li class="fragment"><strong>No Units:</strong> Use <code>padding: 10</code>
+                            (density-independent pixels) instead of <code>10px</code>.</li>
+                        <li class="fragment"><strong>Flex Direction:</strong> Defaults to <code>column</code> (vertical)
+                            in Mobile, not <code>row</code> (horizontal).</li>
+                        <li class="fragment"><strong>CSS-in-JS:</strong> Styles are objects, camelCased
+                            (<code>backgroundColor</code>).</li>
+                    </ul>
+                </section>
+                <section class="left" data-background="assets/bg0.jpg">
+                    <h2>Customizing with StyleSheet</h2>
+                    <pre><code class="javascript">import { StyleSheet } from 'react-native';
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1, // Full screen
+    backgroundColor: '#25292e',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  text: {
+    color: '#fff',
+    fontSize: 20,
+  },
+});</code></pre>
+                </section>
+                <section class="left" data-background="assets/bg0.jpg">
+                    <h2>Debugging & Fast Refresh</h2>
+                    <ul>
+                        <li class="fragment"><strong>Fast Refresh:</strong> Save your file $\rightarrow$ App updates
+                            instantly.</li>
+                        <li class="fragment"><strong>Dev Menu:</strong> Shake your phone or press <code>m</code> in the
+                            terminal to open.</li>
+                        <li class="fragment"><strong>Red Screen:</strong> Don't panic! It's just a stack trace to help
+                            you find bugs.</li>
+                    </ul>
+                </section>
+            </section>
+
+            <!-- Section 5: Online Services & Deployment -->
+            <section>
+                <section class="left" data-background="assets/bg0.jpg">
+                    <h2>Expo Application Services (EAS)</h2>
+                    <p>The "Hard Parts" made easy:</p>
+                    <ul>
+                        <li class="fragment"><strong>EAS Build:</strong> Generates .apk or .ipa in the cloud (no
+                            high-end PC needed).</li>
+                        <li class="fragment"><strong>EAS Update:</strong> Allows you to fix bugs for your users
+                            instantly.</li>
+                    </ul>
+                </section>
+                <section class="left" data-background="assets/bg0.jpg">
+                    <h2>The Build Process</h2>
+                    <ol>
+                        <li class="fragment"><code>npm install -g eas-cli</code></li>
+                        <li class="fragment"><code>eas login</code></li>
+                        <li class="fragment"><code>eas build --platform android</code></li>
+                    </ol>
+                    <p class="fragment"><small>Wait for the cloud robot to finish your build!</small></p>
+                </section>
+            </section>
+
+            <!-- Section 6: Conclusion -->
+            <section>
+                <section class="left" data-background="assets/bg0.jpg">
+                    <h2>Summary</h2>
+                    <ul>
+                        <li class="fragment">Perfect for Web developers (React skills).</li>
+                        <li class="fragment">Expo Managed Workflow is your friend.</li>
+                        <li class="fragment">EAS Build saves you from native tooling headaches.</li>
+                    </ul>
+                </section>
+                <section data-background="assets/bg0.jpg">
+                    <h2>Happy Coding!</h2>
+                    <p><small>Go build something amazing!</small></p>
+                    <img src="assets/explore.svg" class="icon-md" alt="" />
+                </section>
+            </section>
+        </div>
+    </div>
+
+    <script src="js/reveal.js"></script>
+
+    <script>
+        Reveal.initialize({
+            dependencies: [
+                { src: "plugin/markdown/marked.js" },
+                { src: "plugin/markdown/markdown.js" },
+                { src: "plugin/notes/notes.js", async: true },
+                { src: "plugin/highlight/highlight.js", async: true },
+            ],
+        });
+    </script>
+</body>
+
+</html>
